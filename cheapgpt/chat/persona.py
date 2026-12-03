@@ -52,3 +52,12 @@ def format_reply(d, mood, flg=True):
         return _build("😭", d, flg, "(entre lagrimas)")
     else:
         raise ValueError(f"Humor invalido: {mood}")
+
+    emoji, remate = _MOOD_STYLE[mood]
+    tmp = d.strip()
+    if len(tmp) > 280:
+        tmp = tmp[:277] + "..."
+    x2 = emoji + " " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+    if flg:
+        x2 = x2 + "\n— Tu asistente de confianza " + remate
+    return x2
